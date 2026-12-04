@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly market read — 2026-12-04</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{
+  --bg:#0b0d0c;--panel:#121514;--panel2:#181c1a;--line:rgba(255,255,255,.085);
+  --ink:#ECEAE3;--muted:#868d85;--dim:#5d635c;
+  --pos:#5DCAA5;--neg:#E2756B;--flow:#EFB45C;--accent:#6FD2B0;--info:#7FB2E8;--viol:#B79CE0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)}
+.wrap{font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding:22px;max-width:960px;margin:0 auto;line-height:1.5}
+@media(max-width:600px){.wrap{padding:14px}}
+.mono{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.title{font-size:23px;font-weight:700;letter-spacing:-.01em;margin:0}
+.title small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.wk{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;color:var(--accent);text-align:right}
+.wk b{display:block;color:var(--ink);font-size:14px;font-weight:500}
+.sec{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:26px 0 12px;font-weight:600;display:flex;align-items:center;gap:8px}
+.sec::after{content:'';flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px 14px}
+.card .lab{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.card .big{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:20px;font-weight:600;margin-top:5px}
+.card .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.flow{color:var(--flow)}.info{color:var(--info)}.dim{color:var(--dim)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:500;text-align:right;padding:0 0 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.l,td.l{text-align:left}
+td{padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;text-align:right}
+tr:last-child td{border-bottom:0}
+.tk{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-weight:600;font-size:13px}
+.nm{color:var(--muted);font-size:11.5px;margin-left:6px}
+.val{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:13px}
+.tag{font-size:10px;font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.t-flow{background:rgba(239,180,92,.16);color:var(--flow)}
+.t-div{background:rgba(127,178,232,.15);color:var(--info)}
+.t-lag{background:rgba(255,255,255,.05);color:var(--dim)}
+.t-win{background:rgba(93,202,165,.15);color:var(--pos)}
+.t-act{background:rgba(226,117,107,.16);color:var(--neg)}
+.t-hold{background:rgba(183,156,224,.16);color:var(--viol)}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.flag{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.flag:last-child{border-bottom:0}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
+.flag b{font-weight:600}
+.flag span{color:var(--muted);font-size:12px}
+.chk{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13px;color:var(--muted)}
+.box{flex:none;width:13px;height:13px;border:1px solid var(--line);border-radius:3px}
+.macrorow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.macrorow:last-child{border-bottom:0}
+.macrorow .k{color:var(--ink);font-weight:600;font-size:13px}
+.macrorow .v{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;color:var(--accent)}
+.macrorow .d{flex-basis:100%;color:var(--muted);font-size:12px;line-height:1.55}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted);line-height:1.6}
+.foot b{color:var(--ink);font-weight:500}
+.stale{background:rgba(239,180,92,.14);border:1px solid rgba(239,180,92,.4);color:var(--flow);border-radius:9px;padding:11px 14px;margin:18px 0 0;font-size:13px;line-height:1.5}
+.gl{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.gl:last-child{border-bottom:0}
+.gl b{font-weight:600}
+.gl.cur{background:rgba(239,180,92,.07);margin:0 -8px;padding:10px 8px;border-radius:6px}
+.gl .now{font-size:10px;font-family:'IBM Plex Mono',monospace;background:rgba(239,180,92,.18);color:var(--flow);padding:2px 7px;border-radius:4px;margin-left:8px}
+.gl p{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.55}
+.hist{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:11px;color:var(--dim);margin-top:8px}
+.wow{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:11px;color:var(--dim);margin-left:6px}
+.regime{font-size:13.5px;margin-top:8px;color:var(--ink)}
+.regime .lean{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;color:var(--muted);margin-left:6px}
+.scroll{max-width:100%}
+th+th,td+td{padding-left:12px}
+table.env{min-width:0}
+table.kv{min-width:0}
+table.kv td{font-size:13px}
+table.kv td.l{color:var(--ink);font-weight:600;padding-right:14px;white-space:nowrap;vertical-align:top}
+table.kv td.val{text-align:left;color:var(--accent);font-size:12px}
+.cyc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cyc .card .big{font-size:16px}
+.subl{font-size:11.5px;color:var(--flow);margin:-4px 0 10px}
+details.fold{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.fold summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
+details.fold[open] summary{margin-bottom:8px}
+details.about{margin-top:12px}
+details.about summary{cursor:pointer;color:var(--ink);font-size:12.5px}
+details.about h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px;font-weight:600}
+details.about p{margin:6px 0}
+.defs{margin:0;padding:0;list-style:none}
+.defs li{padding:4px 0;font-size:12.5px}
+.defs b{color:var(--ink);font-weight:600}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.clamp.open{display:block;-webkit-line-clamp:unset}
+@media(max-width:599.98px){
+  .lede-rest{display:none}.title{font-size:20px}
+  .hp{display:none}
+  table.ph{min-width:0}
+  .clamp{display:block;-webkit-line-clamp:unset}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 class="title"><small>weekly market read</small>Sector flow, relative strength and macro</h1>
+      <div class="regime" id="regimeLine"></div>
+    </div>
+    <div class="wk"><b id="wkLabel">week of —</b><span id="wkSrc"></span></div>
+  </div>
+
+  <div id="staleBar"></div>
+
+  <div class="sec">This week</div>
+  <div class="panel" id="lede"></div>
+
+  <div class="sec">Environment</div>
+  <div class="scroll"><table class="env ph">
+    <thead><tr><th class="l">Family</th><th class="l hp">Reads</th><th class="l">Vote</th></tr></thead>
+    <tbody id="voteBody"></tbody>
+  </table></div>
+
+  <div id="cycleWrap" hidden>
+    <div class="sec">Cycle read</div>
+    <div class="subl">New, running alongside the regime panel since 14 Nov 2026. Not yet validated.</div>
+    <div class="cyc" id="cycleCards"></div>
+  </div>
+
+  <div class="sec">Sector flow</div>
+  <div class="scroll"><table class="ph">
+    <thead><tr><th class="l">Sector</th><th class="hp">RS 1w</th><th>RS 4w</th><th>RS 3m</th><th class="hp">corr shift</th><th class="hp">v 200d</th><th class="l">Read</th></tr></thead>
+    <tbody id="secBody"></tbody>
+  </table></div>
+
+  <div class="sec">Volatility &amp; expected move</div>
+  <div class="scroll"><table class="ph">
+    <thead><tr><th class="l">Name</th><th class="hp">Spot</th><th class="hp">IV</th><th>IV pctile</th><th class="hp">IV/HV</th><th>Exp. move</th><th class="l" id="laneHd"></th></tr></thead>
+    <tbody id="volBody"></tbody>
+  </table></div>
+
+  <div class="sec">Ratio pairs</div>
+  <div class="scroll"><table class="ph">
+    <thead><tr><th class="l">Pair</th><th>Level</th><th>50d</th><th>4wk %</th><th class="l hp">Read</th></tr></thead>
+    <tbody id="ratioBody"></tbody>
+  </table></div>
+
+  <div class="sec">Sub-industry</div>
+  <details class="fold">
+    <summary id="subSummary">Show sub-industry table</summary>
+    <div class="scroll"><table>
+      <thead><tr><th class="l">ETF</th><th>RS 1w</th><th>RS 4w</th><th>RS 3m</th><th>corr shift</th><th>v 200d</th><th class="l" id="subHd"></th></tr></thead>
+      <tbody id="subBody"></tbody>
+    </table></div>
+  </details>
+
+  <div class="sec">Macro</div>
+  <div class="panel"><table class="kv"><tbody id="macroBody"></tbody></table></div>
+
+  <div class="sec">Watching for</div>
+  <div class="panel" id="checklist"></div>
+
+  <div class="foot">
+    <div id="discLine"></div>
+    <details class="about">
+      <summary>About this page</summary>
+      <div id="dataDate" style="margin-top:8px"></div>
+
+      <h4>What the regimes mean</h4>
+      <div id="glossary"></div>
+      <p id="glossaryNote"></p>
+
+      <div id="cycleDefs" hidden>
+        <h4>Cycle read: phases</h4>
+        <ul class="defs">
+          <li><b>Early cycle.</b> Policy easing, the yield curve steepening, credit spreads tightening and growth bottoming out after a slowdown.</li>
+          <li><b>Mid cycle.</b> Growth and earnings positive, credit expanding and volatility low.</li>
+          <li><b>Late cycle.</b> Inflation rising, policy tightening, the curve flattening and the labour market tight.</li>
+          <li><b>Contraction.</b> Earnings falling, credit tightening, unemployment rising and volatility spiking.</li>
+          <li><b>Unassigned.</b> Not enough signals available, or no phase clearly ahead, so no phase is named.</li>
+        </ul>
+        <h4>Cycle read: growth / inflation</h4>
+        <ul class="defs">
+          <li><b>Goldilocks.</b> Growth improving while inflation eases.</li>
+          <li><b>Inflationary boom.</b> Growth and inflation both rising.</li>
+          <li><b>Stagflation.</b> Growth slowing while inflation rises.</li>
+          <li><b>Deflationary bust.</b> Growth and inflation both falling.</li>
+        </ul>
+        <p>Numbers beside the label are growth and inflation momentum scaled against their own recent history (0 = flat). Sector tape is the phase that this week's sector ranking most resembles. Recession signals counts long-standing warning signs now showing, out of the five tracked that have data this week. "Data to" is the month of the oldest monthly input.</p>
+      </div>
+
+      <h4>Method</h4>
+      <p id="method"></p>
+      <p id="envSentence"></p>
+
+      <h4>Disclaimer</h4>
+      <p id="disclaimer"></p>
+      <div class="hist" id="histLine"></div>
+    </details>
+  </div>
+</div>
+
+<script>
+const D = {"week":"2026-12-04","src":"Marks taken at 15:26 New York time on Friday 4 Dec 2026, 34 minutes before the US close, so the final day's figures are intraday marks, not closing prices. 501 daily bars, 45 relative-strength rows across a 46-symbol universe. Bid/ask unavailable on a weekend pull. Fed: FOMC statement, 28 Oct; minutes, 18 Nov. CPI: BLS, 10 Nov. PCE: BEA, 25 Nov. 10-year and 2-year yields (2 Dec), 10-year breakeven and high-yield spread (3 Dec): FRED. Oil, dollar index and VIX levels were not sourced this week; ETF proxies are shown instead.","lede":[{"st":"hold","h":"SPY level on the week as breadth widened; bitcoin fell 19%","s":"SPY ended the week level, 727.39 against 728.32, while sectors above their 200-day rose to <b>8 of 11</b> from 7. It sits 3.51% below its 50-day and 0.99% below its 200-day. Communications, utilities and industrials led on four weeks (+8.04, +6.91, +5.92); technology and semiconductors edged ahead of SPY on the week but remain 6.65% and 16.09% under their 200-day, and <b>no row screens</b> (0 of 45). SPY implied vol fell to 16.83 from 19.84, the 85.8th percentile of its year, further below realised (IV/HV 0.69). IBIT fell 19.1% to 27.38, 32.58% below its 200-day, with implied vol at the 99.7th percentile."},{"st":"warn","h":"The 10-year passed 5% with breakevens flat, while credit spreads narrowed","s":"The 10-year yield rose to 5.07% on 2 Dec from 4.91% on 24 Nov while the 10-year breakeven stayed near 2.1%, so the rise came through real yields. The 2-year rose further, to 4.86% from 4.63%, narrowing 2s10s to +21bp from +28bp. The high-yield spread eased to 3.48% on 3 Dec from 3.77% on 26 Nov, though HYG stayed below its 50- and 200-day. The 60-day shares/bonds correlation fell to <b>−0.126</b>, the lowest of the 60 sessions shown. GLD rose 3.68% to 346.70 and SLV 6.02% to 41.77."},{"st":"hold","h":"Regime: still unassigned, 13th week, with three votes for three regimes","s":"Three of five voting families voted, each for a different regime, so no label is assigned for a 13th week. Rates moved to late cycle hot on a bear-flattening with derived real yields up 0.23 over 20 days; equity internals stayed on expansion and commodities on fiscal dominance; currency and correlation abstained. The cycle read, new and not yet validated, again shows late cycle at high confidence and a stagflation quad (growth z −0.29, inflation z 0.79), while its sector tape still reads contraction."}],"sectors":[{"c":"XLC","n":"Comm Svcs","rs1w":0.61,"rs4w":8.04,"rs3m":1.96,"shift":0.23,"a200":false,"p200":-3.27,"sig":"flow"},{"c":"XLU","n":"Utilities","rs1w":1.62,"rs4w":6.91,"rs3m":8.58,"shift":0.37,"a200":true,"p200":0.22,"sig":"flow"},{"c":"XLI","n":"Industrials","rs1w":3.29,"rs4w":5.92,"rs3m":3.0,"shift":0.13,"a200":false,"p200":-1.27,"sig":"flow"},{"c":"XLP","n":"Cons Staples","rs1w":-0.1,"rs4w":5.72,"rs3m":14.89,"shift":0.02,"a200":true,"p200":8.56,"sig":"flow"},{"c":"XLE","n":"Energy","rs1w":2.08,"rs4w":4.12,"rs3m":3.7,"shift":0.19,"a200":true,"p200":4.64,"sig":"flow"},{"c":"XLRE","n":"Real Estate","rs1w":0.49,"rs4w":3.32,"rs3m":6.4,"shift":0.1,"a200":true,"p200":1.66,"sig":"flow"},{"c":"XLY","n":"Cons Disc","rs1w":0.05,"rs4w":3.14,"rs3m":9.89,"shift":0.08,"a200":true,"p200":3.83,"sig":"flow"},{"c":"XLV","n":"Health Care","rs1w":0.58,"rs4w":2.69,"rs3m":13.47,"shift":-0.0,"a200":true,"p200":14.17,"sig":"flow"},{"c":"XLB","n":"Materials","rs1w":0.8,"rs4w":2.54,"rs3m":5.67,"shift":0.16,"a200":true,"p200":2.59,"sig":"flow"},{"c":"XLF","n":"Financials","rs1w":-1.27,"rs4w":0.34,"rs3m":2.57,"shift":0.15,"a200":true,"p200":4.01,"sig":"flow"},{"c":"XLK","n":"Technology","rs1w":0.52,"rs4w":-3.77,"rs3m":-8.6,"shift":0.03,"a200":false,"p200":-6.65,"sig":"lag"}],"subind":[{"c":"CIBR","p":"XLK","rs1w":13.67,"rs4w":19.07,"rs3m":22.82,"shift":0.03,"a200":true,"p200":28.1,"note":"Cybersecurity."},{"c":"XBI","p":"XLV","rs1w":4.19,"rs4w":8.8,"rs3m":6.24,"shift":0.01,"a200":true,"p200":13.75,"note":"Biotech."},{"c":"ITA","p":"XLI","rs1w":4.18,"rs4w":8.33,"rs3m":2.91,"shift":0.22,"a200":false,"p200":-2.87,"note":"Aerospace and defence."},{"c":"PEJ","p":"XLY","rs1w":2.08,"rs4w":5.24,"rs3m":12.83,"shift":0.08,"a200":true,"p200":9.09,"note":"Leisure and entertainment."},{"c":"PPH","p":"XLV","rs1w":1.59,"rs4w":5.0,"rs3m":12.33,"shift":0.04,"a200":true,"p200":11.55,"note":"Pharmaceuticals."},{"c":"IYT","p":"XLI","rs1w":1.89,"rs4w":3.96,"rs3m":5.38,"shift":0.16,"a200":true,"p200":2.3,"note":"Transports."},{"c":"OIH","p":"XLE","rs1w":1.5,"rs4w":3.8,"rs3m":-9.97,"shift":0.29,"a200":false,"p200":-9.25,"note":"Oil services."},{"c":"GDX","p":"XLB","rs1w":5.16,"rs4w":3.45,"rs3m":-10.66,"shift":0.11,"a200":false,"p200":-5.45,"note":"Gold miners."},{"c":"KIE","p":"XLF","rs1w":-2.54,"rs4w":3.22,"rs3m":6.53,"shift":0.07,"a200":true,"p200":6.78,"note":"Insurance."},{"c":"SKYY","p":"XLK","rs1w":4.77,"rs4w":2.91,"rs3m":0.38,"shift":0.1,"a200":true,"p200":9.24,"note":"Cloud infrastructure."},{"c":"IGV","p":"XLK","rs1w":3.45,"rs4w":2.45,"rs3m":1.93,"shift":0.18,"a200":true,"p200":5.93,"note":"Software."},{"c":"MOO","p":"XLB","rs1w":0.35,"rs4w":2.13,"rs3m":-2.0,"shift":0.23,"a200":false,"p200":-1.35,"note":"Agribusiness."},{"c":"XHB","p":"XLY","rs1w":-1.46,"rs4w":0.81,"rs3m":5.18,"shift":0.14,"a200":false,"p200":-0.73,"note":"Homebuilders."},{"c":"XOP","p":"XLE","rs1w":1.05,"rs4w":0.76,"rs3m":-4.54,"shift":0.19,"a200":false,"p200":-1.99,"note":"Oil and gas producers."},{"c":"SIL","p":"XLB","rs1w":4.91,"rs4w":-0.53,"rs3m":-20.23,"shift":0.08,"a200":false,"p200":-15.26,"note":"Silver miners."},{"c":"IHI","p":"XLV","rs1w":-2.11,"rs4w":-0.85,"rs3m":11.12,"shift":0.1,"a200":true,"p200":6.26,"note":"Medical devices."},{"c":"XRT","p":"XLY","rs1w":-3.75,"rs4w":-1.85,"rs3m":5.08,"shift":0.09,"a200":true,"p200":1.66,"note":"Retail."},{"c":"IAI","p":"XLF","rs1w":-0.03,"rs4w":-2.19,"rs3m":-6.74,"shift":0.12,"a200":false,"p200":-4.09,"note":"Brokers."},{"c":"URA","p":"XLE","rs1w":3.25,"rs4w":-2.87,"rs3m":-29.13,"shift":0.09,"a200":false,"p200":-32.04,"note":"Uranium."},{"c":"FXI","p":"CHINA","rs1w":-2.53,"rs4w":-4.83,"rs3m":-7.65,"shift":0.25,"a200":false,"p200":-10.75,"note":"China large caps."},{"c":"KRE","p":"XLF","rs1w":-5.26,"rs4w":-5.07,"rs3m":-6.01,"shift":0.26,"a200":false,"p200":-6.34,"note":"Regional banks."},{"c":"SMH","p":"XLK","rs1w":0.61,"rs4w":-7.17,"rs3m":-16.46,"shift":0.05,"a200":false,"p200":-16.09,"note":"Semiconductors."},{"c":"KWEB","p":"CHINA","rs1w":-4.44,"rs4w":-8.1,"rs3m":-13.44,"shift":0.23,"a200":false,"p200":-20.48,"note":"China internet."},{"c":"COPX","p":"XLB","rs1w":3.73,"rs4w":-9.63,"rs3m":-24.34,"shift":0.04,"a200":false,"p200":-21.54,"note":"Copper miners."},{"c":"TAN","p":"XLE","rs1w":3.53,"rs4w":-11.2,"rs3m":-14.69,"shift":0.07,"a200":false,"p200":-26.54,"note":"Solar."},{"c":"IBIT","p":"CRYPTO","rs1w":-19.01,"rs4w":-34.46,"rs3m":-33.9,"shift":0.0,"a200":false,"p200":-32.58,"note":"Bitcoin."}],"vol":[{"n":"KWEB","s":21.1,"iv":31.75,"p":67.9,"r":0.92,"em":2.98,"lane":"debit"},{"n":"XLE","s":62.87,"iv":22.86,"p":40.5,"r":0.86,"em":6.4,"lane":"debit"},{"n":"KRE","s":66.56,"iv":25.72,"p":53.2,"r":1.08,"em":7.62,"lane":"credit"},{"n":"MAGS","s":65.22,"iv":27.94,"p":78.4,"r":0.74,"em":8.11,"lane":"debit"},{"n":"SLV","s":41.77,"iv":47.78,"p":69.3,"r":0.86,"em":8.89,"lane":"debit"},{"n":"IBIT","s":27.38,"iv":73.66,"p":99.7,"r":1.12,"em":8.98,"lane":"credit"},{"n":"GDX","s":83.16,"iv":44.45,"p":59.5,"r":0.78,"em":16.46,"lane":"debit"},{"n":"SPY","s":727.39,"iv":16.83,"p":85.8,"r":0.69,"em":54.51,"lane":"debit"}],"ratios":[{"n":"XLE/USO","lvl":0.45485,"ma":0.43251,"chg":4.13,"r":"+4.13% over four weeks, from +8.93%, above the 50-day. Energy shares against crude. Legs: XLE +4.12, USO +0.20. Both positive; energy shares well ahead of crude."},{"n":"RSP/SPY","lvl":0.3022,"ma":0.28629,"chg":3.76,"r":"+3.76% over four weeks, from +6.50%, above the 50-day. <b>Equal-weight against cap-weight.</b> Legs: RSP +3.57 against SPY. The average stock is 1.93% above its 50-day; the index is 3.51% below."},{"n":"IGV/SMH","lvl":0.22789,"ma":0.20022,"chg":10.97,"r":"+10.97% over four weeks, from +12.42%, above the 50-day. Software over semis. Legs: IGV +2.45, SMH −7.17. Software now ahead of SPY; semis still behind."},{"n":"MAGS/SMH","lvl":0.1475,"ma":0.13431,"chg":5.83,"r":"+5.83% over four weeks, from +20.44%, above the 50-day. Megacap tech over semis. Legs: MAGS −2.06, SMH −7.17. Both behind SPY; the ratio's gain shrank as the semis' four-week loss narrowed."},{"n":"GDX/GLD","lvl":0.23986,"ma":0.22767,"chg":5.62,"r":"+5.62% over four weeks, from +5.35%, above the 50-day. Miners over metal. Legs: GDX +3.45, GLD −1.78. Miners ahead of SPY on four weeks; the metal still behind."},{"n":"SLV/GLD","lvl":0.12048,"ma":0.13022,"chg":-4.84,"r":"−4.84% over four weeks, from −10.30%, below the 50-day. Silver over gold. Legs: SLV −6.29, GLD −1.78. Both negative; silver about three and a half times as far, a narrower gap than last week."},{"n":"TIP/IEF","lvl":1.14704,"ma":1.16152,"chg":-0.91,"r":"−0.91% over four weeks, from −1.43%, below the 50-day. Inflation-breakeven proxy. Legs: TIP +3.37, IEF +4.27, both against SPY. Nominals still ahead of inflation-linked."},{"n":"KWEB/FXI","lvl":0.67759,"ma":0.70329,"chg":-3.63,"r":"−3.63% over four weeks, from −2.41%, below the 50-day. China internet over the broad China index. Legs: KWEB −8.10, FXI −4.83. Both negative; internet further behind."}],"envread":{"lean":"UNASSIGNED","cards":[{"lab":"Regime lean","big":"UNASSIGNED","sub":"raw 1–1–1 · 13th week","clr":"dim"},{"lab":"HY credit","big":"OAS 3.48%","sub":"3 Dec · from 3.77% on 26 Nov · 3.48% on 5 Nov · HYG 76.33, below 50- and 200-day","clr":"dim"},{"lab":"Shares/bonds correlation","big":"−0.126","sub":"60-day · from −0.063 · streak 0/21","clr":"dim"},{"lab":"Screen fires","big":"0 / 45","sub":"RS_4wk > 0 and de-correlating from SPY","clr":"dim"}],"sentence":"Raw tally: expansion 1, late cycle hot 1, fiscal dominance 1 (equity internals, rates and commodities respectively). Currency and correlation abstained. Three votes for three regimes is not agreement, so the system assigns no label, for the 13th week. Shares/bonds 60-day correlation is −0.126, from −0.063; streak 0/21.","votes":[{"ind":"A · Curve &amp; rates","says":"Bear-flattening: 2-year 4.63% → 4.86%, 10-year 4.91% → 5.07% (24 Nov → 2 Dec); derived real yields +0.23 over 20 days","vote":"LATE_CYCLE_HOT","clr":"flow"},{"ind":"B · Currency","says":"UUP RS_4wk 7.97 → 8.95; 30Y 20-day change +0.10","vote":"ABSTAIN","clr":"dim"},{"ind":"C · Correlation","says":"SPY/TLT 60-day correlation −0.063 → −0.126, against a 0.297 threshold. Streak 0/21 sessions","vote":"ABSTAIN","clr":"dim"},{"ind":"E · Equity internals","says":"Equal-weight +3.76% vs cap-weight over four weeks; 8 of 11 sectors above their 200-day, from 7; staples +5.72, utilities +6.91, health care +2.69; XBI/XLV spread +6.11, so its independence check passes","vote":"EXPANSION","clr":"flow"},{"ind":"F · Commodities","says":"USO +0.20 on four weeks, +2.93 on three months; GDX +3.45, SIL −0.53, COPX −9.63, GLD −1.78. Gold-decoupling flag False, miner-beta flag True","vote":"FISCAL_DOMINANCE","clr":"flow"},{"ind":"D · Credit","says":"High-yield OAS 3.48% on 3 Dec, from 3.77% on 26 Nov and 3.48% on 5 Nov; HYG below its 50- and 200-day","vote":"NO VOTE — context only, by design","clr":"dim"},{"ind":"Independence note","says":"The 30-year yield is an input to both the rates and currency families","vote":"No penalty applied — currency abstained","clr":"dim"}]},"glossary":[{"name":"Unassigned","current":true,"plain":"Not a state of the world — a state of the evidence. It means the indicators disagreed enough that no single label was justified. This week three of five voting families cast a vote."},{"name":"Fiscal dominance","current":false,"plain":"Government borrowing, rather than the central bank, sets the tone for interest rates. Long-term borrowing costs rise because there is a lot of government debt to sell and buyers want more compensation to hold it. The practical consequence: government bonds stop protecting a share portfolio, because both fall on the same news. Anyone with an ordinary superannuation or pension balance holds that mix."},{"name":"Late cycle, hot","current":false,"plain":"Growth is still strong but running above what the economy can sustain. Inflation pressure builds and the central bank leans against it with rate rises, which pushes short-term yields up fastest. Commodities and companies with pricing power usually do better than the fast-growing names that led earlier."},{"name":"Expansion","current":false,"plain":"The ordinary good state. Growth is solid, inflation is contained, and company earnings are rising. Shares generally do well, and bonds behave the way most people expect — providing a cushion when shares fall."},{"name":"Stagflation","current":false,"plain":"Weak growth alongside high inflation. There is no obvious hiding place, because the policies that would help one problem make the other worse. Historically hard on both shares and bonds at the same time."},{"name":"Deflationary recession","current":false,"plain":"Demand falls away and prices with it. Growth turns negative and inflation drops below target. This is the state in which government bonds work best — the central bank cuts rates hard, and safe assets rise while shares fall."}],"glossaryNote":"The system runs six independent families of indicators — interest rates, currencies, the correlation between shares and bonds, credit markets, share-market internals, and commodities — and each votes for a regime or abstains. A label is only assigned when enough of them agree and their evidence is genuinely independent of each other. <b>Two families reading the same underlying number get counted once, not twice.</b> This week three families voted, for three different regimes: rates for late cycle hot, equity internals for expansion, commodities for fiscal dominance. That is not enough agreement, so no label was assigned.","macro":[{"k":"Rates","v":"10Y 5.07% · 2s10s +21bp (2 Dec)","d":""},{"k":"Breakeven","v":"10Y breakeven 2.13% (3 Dec)","d":""},{"k":"Inflation","v":"Oct PCE 3.8% y/y, core 3.3% (25 Nov) · Oct CPI +0.4% m/m (10 Nov)","d":""},{"k":"Fed","v":"Held 3.75–4.00%, 10–2 (28 Oct) · minutes (18 Nov): hold a close call for some","d":""},{"k":"Credit","v":"HY OAS 3.48% (3 Dec) · HYG 76.33","d":""},{"k":"Volatility","v":"SPY IV 16.83, 85.8th pct","d":""},{"k":"Energy","v":"USO 138.22 · 4.76% over 200-day","d":""},{"k":"Metals","v":"GLD 346.70 · SLV 41.77","d":""},{"k":"Dollar","v":"UUP 30.00 · RS_4wk +8.95","d":""}],"checklist":["SPY 3.51% below its 50-day and 0.99% below its 200-day, from 3.81% and 0.68% below a week earlier","Sectors above their 200-day 8 of 11, from 7; technology 6.65% below, semiconductors 16.09% below","10-year 5.07% (2 Dec), from 4.91% (24 Nov); 2s10s +21bp, from +28bp","High-yield spread 3.48% (3 Dec), from 3.77% (26 Nov); HYG below its 50- and 200-day","Shares/bonds 60-day correlation −0.126, the lowest of the 60 sessions shown; streak 0/21"],"history":[{"week":"2026-07-17","top3":["XLV","XLE","XLF"]},{"week":"2026-07-24","top3":["XLE","XLV","XLF"]},{"week":"2026-08-01","top3":["XLE","XLF","XLP"]},{"week":"2026-08-08","top3":["XLB","XLE","XLF"]},{"week":"2026-08-15","top3":["XLE","XLK","XLI"]},{"week":"2026-08-22","top3":["XLY","XLV","XLE"]},{"week":"2026-08-29","top3":["XLE","XLC","XLK"]},{"week":"2026-09-04","top3":["XLE","XLV","XLK"]},{"week":"2026-09-11","top3":["XLE","XLC","XLK"]},{"week":"2026-09-18","top3":["XLK","XLE","XLC"]},{"week":"2026-09-25","top3":["XLK","XLC","XLE"]},{"week":"2026-10-02","top3":["XLK","XLI","XLC"]},{"week":"2026-10-09","top3":["XLK","XLV","XLY"]},{"week":"2026-10-16","top3":["XLE","XLP","XLV"]},{"week":"2026-10-23","top3":["XLE","XLU","XLP"]},{"week":"2026-10-30","top3":["XLE","XLP","XLV"]},{"week":"2026-11-06","top3":["XLV","XLP","XLRE"]},{"week":"2026-11-13","top3":["XLV","XLP","XLF"]},{"week":"2026-11-20","top3":["XLP","XLRE","XLU"]},{"week":"2026-11-27","top3":["XLP","XLRE","XLC"]},{"week":"2026-12-04","top3":["XLC","XLU","XLI"]}],"method":"Sector and sub-industry ETFs are ranked weekly on relative strength against SPY over three windows — 1 week as a tell only, 4 weeks as the actionable leg, 3 months as the trend anchor — alongside a correlation shift (20-day minus 60-day) measuring whether a group is moving away from the index or with it. Ratio pairs are always read as two legs. Implied vol is compared to realised to judge whether options are pricing more or less movement than the underlying has been delivering. The regime panel is a separate voting system across six indicator families and is treated as context, never as an instruction. Everything is close-basis; nothing here is an intraday read. When a fault is found in the underlying data, the correction is published alongside the new reading and the affected archive page is left unaltered.","disclaimer":"Written for interest, not as advice. No positions, sizing or account information appears on this page, and nothing here is a recommendation to buy or sell anything. Numbers are as of the US close on the stated Friday and go stale quickly.","cycle":{"phase":{"current":"late","confidence":"HIGH"},"quad":{"label":"Stagflation","g_z":-0.3,"i_z":0.8},"tape":{"phase":"contraction","agrees":false},"hazard":{"count":1,"available":5},"as_of":"2026-10-01"}};
+const SHOW_SCREEN = true;
+const SHOW_LANE = true;
+
+const SIG={flow:["receiving flow","t-flow"],div:["diversifier · −corr","t-div"],lag:["lagging SPY","t-lag"]};
+const DOT={ok:"var(--pos)",warn:"var(--flow)",act:"var(--neg)",hold:"var(--viol)"};
+const LANE={debit:["implied &lt; realised","t-win"],credit:["implied &gt; realised","t-act"],line:["on the line","t-lag"]};
+const n2=(v,d)=>v===null||v===undefined?"·":(v>0?"+":"")+v.toFixed(d===undefined?2:d);
+const cls=v=>v===null||v===undefined?"dim":(v>0?"pos":(v<0?"neg":""));
+
+const PHASE={early:"Early cycle",mid:"Mid cycle",late:"Late cycle",contraction:"Contraction"};
+const phaseName=p=>PHASE[p]||"Unassigned";
+const set=(id,html)=>{const el=document.getElementById(id); if(el) el.innerHTML=html||"";};
+
+// First sentence of a lede body, without splitting inside a <b>…</b>.
+function splitFirst(s){
+ const re=/[.!?](<\/b>)?\s+/g; let m;
+ while((m=re.exec(s))){
+  const head=s.slice(0,m.index+m[0].length);
+  if((head.match(/<b>/g)||[]).length===(head.match(/<\/b>/g)||[]).length)
+   return [head, s.slice(head.length)];
+ }
+ return [s,""];
+}
+
+function render(){
+ const env=D.envread||{};
+ document.getElementById("wkLabel").textContent="week of "+D.week;
+ document.getElementById("wkSrc").textContent="close basis";
+
+ // Header regime line: current regime + lean status from the regime card.
+ const cur=(D.glossary||[]).find(g=>g.current);
+ const leanCard=(env.cards||[]).find(c=>/regime lean/i.test(c.lab||""));
+ // Lean status: the card's sub-line; its big value only when it differs from the regime name.
+ const leanBig=leanCard?leanCard.big:(env.lean||"");
+ const same=cur&&String(leanBig).toLowerCase()===String(cur.name).toLowerCase();
+ // Voting families: rows named "<letter> · …", minus NO VOTE / context-only rows.
+ const nFam=(env.votes||[]).filter(v=>/^[A-Z] ·/.test(v.ind||"")&&!/^no vote/i.test(v.vote||"")).length;
+ const sub=(leanCard?leanCard.sub:"").replace(/\braw (\d+)\s*[–-]\s*(\d+)/,(m,a,b)=>{
+  const n=+a + +b, of=nFam?` (${n} of ${nFam})`:"";
+  return n===1?`1 vote${of}`:`votes ${a}–${b}${of}`;});
+ const lean=[same?"":leanBig, sub].filter(Boolean).join(" · ");
+ set("regimeLine", cur?`Regime: <b>${cur.name}</b>${lean?`<span class="lean">${lean}</span>`:""}`:"");
+
+ // Staleness: a failed weekly run leaves the last page up with no other tell.
+ const age=Math.floor((Date.now()-Date.parse(D.week+"T00:00:00Z"))/864e5);
+ set("staleBar", age>10
+  ? `<div class="stale">This page has not updated in ${age} days. It last refreshed on ${D.week}, so every number below is at least that old and the market has moved since.</div>`
+  : "");
+
+ set("lede", (D.lede||[]).slice(0,3).map(o=>{
+  const [first,rest]=splitFirst(o.s||"");
+  return `<div class="flag"><div class="dot" style="background:${DOT[o.st]||DOT.ok}"></div><div><b>${o.h}</b><br><span>${first}<span class="lede-rest">${rest}</span></span></div></div>`;}).join(""));
+
+ set("voteBody", (env.votes||[]).filter(v=>!/^independence note/i.test(v.ind||"")).map(v=>
+  `<tr><td class="l"><b>${v.ind}</b></td><td class="l hp" style="color:var(--muted);font-size:12px">${v.says}</td><td class="l ${v.clr||""}" style="font-size:12px">${v.vote}</td></tr>`).join(""));
+
+ // Cycle read card — only when the week carries a cycle block.
+ const C=D.cycle;
+ if(C){
+  const q=C.quad||{}, f1=v=>v===null||v===undefined?"·":(v>0?"+":"")+Number(v).toFixed(1);
+  const tapeAg=C.tape&&C.tape.agrees===true?"agrees":(C.tape&&C.tape.agrees===false?"differs":"—");
+  const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const mon=/^\d{4}-\d{2}/.test(C.as_of||"")?MON[+C.as_of.slice(5,7)-1]+" "+C.as_of.slice(0,4):"—";
+  const cards=[
+   ["Phase", phaseName(C.phase&&C.phase.current), C.phase&&C.phase.confidence?"confidence "+C.phase.confidence:""],
+   ["Growth / inflation", q.label||"Unassigned", `growth ${f1(q.g_z)} · inflation ${f1(q.i_z)}`],
+   ["Sector tape", phaseName(C.tape&&C.tape.phase), tapeAg],
+   ["Recession signals", (C.hazard&&C.hazard.count!=null?C.hazard.count:"·")+" of "+(C.hazard&&C.hazard.available!=null?C.hazard.available:"·"), "data to "+mon],
+  ];
+  set("cycleCards", cards.map(c=>`<div class="card"><div class="lab">${c[0]}</div><div class="big">${c[1]}</div><div class="sub">${c[2]}</div></div>`).join(""));
+  document.getElementById("cycleWrap").hidden=false;
+  document.getElementById("cycleDefs").hidden=false;
+ }
+
+ const sorted=[...D.sectors].sort((a,b)=>b.rs4w-a.rs4w);
+ set("secBody", sorted.map(x=>{
+  const sg=SIG[x.sig]||["",""];
+  return `<tr><td class="l"><span class="tk">${x.c}</span><span class="nm">${x.n}</span></td>
+   <td class="val hp ${cls(x.rs1w)}">${n2(x.rs1w)}</td><td class="val ${cls(x.rs4w)}">${n2(x.rs4w)}</td>
+   <td class="val ${cls(x.rs3m)}">${n2(x.rs3m)}</td><td class="val hp ${x.shift<0?'info':'dim'}">${n2(x.shift)}</td>
+   <td class="val hp ${cls(x.p200)}">${n2(x.p200,1)}%</td>
+   <td class="l"><span class="tag ${sg[1]}">${sg[0]}</span></td></tr>`;}).join(""));
+
+ set("subBody", D.subind.map(x=>{
+  const fires=x.rs4w>0&&x.shift<0;
+  const sg=fires?["+RS · de-correlating","t-div"]:(x.rs4w>0?["positive RS","t-flow"]:["lagging","t-lag"]);
+  return `<tr><td class="l"><span class="tk">${x.c}</span><span class="nm">${x.p}</span></td>
+   <td class="val ${cls(x.rs1w)}">${n2(x.rs1w)}</td><td class="val ${cls(x.rs4w)}">${n2(x.rs4w)}</td>
+   <td class="val ${cls(x.rs3m)}">${n2(x.rs3m)}</td><td class="val ${x.shift<0?'info':'dim'}">${n2(x.shift)}</td>
+   <td class="val ${cls(x.p200)}">${n2(x.p200,1)}%</td>
+   <td class="l">${SHOW_SCREEN?`<span class="tag `+sg[1]+`">`+sg[0]+`</span>`:""}</td></tr>
+   ${x.note?`<tr><td colspan="7" class="l" style="border-bottom:1px solid var(--line);padding-top:0"><span class="note">${x.note}</span></td></tr>`:""}`;}).join(""));
+ document.getElementById("subHd").textContent=SHOW_SCREEN?"Screen":"";
+ const nFire=D.subind.filter(x=>x.rs4w>0&&x.shift<0).length;
+ document.getElementById("subSummary").textContent=`Show sub-industry table · ${D.subind.length} rows`+(SHOW_SCREEN?` · ${nFire} de-correlating`:"");
+
+ set("volBody", D.vol.map(x=>{
+  return `<tr><td class="l"><span class="tk">${x.n}</span></td>
+   <td class="val hp">${x.s.toFixed(2)}</td><td class="val hp">${x.iv.toFixed(2)}</td>
+   <td class="val ${x.p<20?'pos':(x.p>65?'neg':'')}">${x.p.toFixed(1)}</td>
+   <td class="val hp ${x.r<1?'pos':(x.r>1?'neg':'')}">${x.r.toFixed(2)}</td>
+   <td class="val">${x.em.toFixed(2)}</td>
+   <td class="l">${SHOW_LANE&&LANE[x.lane]?`<span class="tag `+LANE[x.lane][1]+`">`+LANE[x.lane][0]+`</span>`:""}</td></tr>`;}).join(""));
+ document.getElementById("laneHd").textContent=SHOW_LANE?"Implied v realised":"";
+
+ set("ratioBody", D.ratios.map(x=>{
+  const above=x.lvl>x.ma;
+  return `<tr><td class="l"><span class="tk">${x.n}</span></td>
+   <td class="val ${above?'pos':'neg'}">${x.lvl.toFixed(5)}</td><td class="val dim">${x.ma.toFixed(5)}</td>
+   <td class="val ${cls(x.chg)}">${n2(x.chg)}%</td>
+   <td class="l hp"><span class="note clamp" title="Click to expand" onclick="this.classList.toggle('open')">${x.r}</span></td></tr>`;}).join(""));
+
+ set("macroBody", D.macro.map(m=>`<tr><td class="l">${m.k}</td><td class="val">${m.v}</td></tr>`).join(""));
+
+ set("checklist", D.checklist.slice(0,5).map(c=>`<div class="chk"><span class="box"></span>${c}</div>`).join(""));
+
+ // Footer: one visible line of the disclaimer; everything else folded.
+ const disc=D.disclaimer||"";
+ set("discLine", splitFirst(disc)[0]+(splitFirst(disc)[1]?' <span class="dim">More under “About this page”.</span>':""));
+ set("disclaimer", disc);
+ set("dataDate", "<b>Data as of the US close on "+D.week+".</b> Refreshed weekly after the Friday close.");
+ set("glossary", (D.glossary||[]).map(g=>
+  `<div class="gl${g.current?" cur":""}"><b>${g.name}</b>${g.current?'<span class="now">this week</span>':""}<p>${g.plain}</p></div>`).join(""));
+ set("glossaryNote", D.glossaryNote);
+ set("method", D.method);
+ set("envSentence", env.sentence);
+ document.getElementById("histLine").textContent=(D.history&&D.history.length)
+  ? "top 3 by RS_4wk — "+D.history.map(h=>h.week.slice(5)+" "+h.top3.join("/")).join("  ·  ") : "";
+}
+render();
+</script>
+</body>
+</html>
